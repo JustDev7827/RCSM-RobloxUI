@@ -1,6 +1,6 @@
 local replicatedstorage = game:GetService("ReplicatedStorage")
 local gui = script.Parent
-local RCSM = require(replicatedstorage.Modules["RCSM-v1.0.0-alpha.1"]["RCSM"])
+local RCSM = require(replicatedstorage.Modules.RCSMFolder.RCSM)
 
 RCSM.InitGui(gui)
 
