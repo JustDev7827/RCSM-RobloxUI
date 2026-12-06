@@ -11,7 +11,7 @@
 1. Download the latest `.rbxm` file from the [releases page][releases].
 2. Open Roblox Studio.
 3. Insert the downloaded model into your project.
-4. Follow the setup instructions in the documentation.
+4. Follow the setup instructions in the [Documentation][documentation].
 
 ## Links
 
@@ -20,6 +20,7 @@
 - [Latest Stable Release][latest]
 - [License][license]
 
+[documentation]: documentation/
 [repository]: https://github.com/JustDev7827/RCSM-RobloxUI
 [releases]: https://github.com/JustDev7827/RCSM-RobloxUI/releases
 [latest]: https://github.com/JustDev7827/RCSM-RobloxUI/releases/latest
