@@ -11,7 +11,7 @@
 1. Download the latest `.rbxm` file from the [releases page][releases].
 2. Open Roblox Studio.
 3. Insert the downloaded model into your project.
-4. Follow the setup instructions in the [Documentation][documentation].
+4. Follow the setup instructions in the [Documentation][documentation]. (**PROPER DOCUMENTATION WONT COME UNTIL I RELEASE A STABLE VERSION**)
 
 ## Links
 
