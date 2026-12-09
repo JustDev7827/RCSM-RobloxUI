@@ -1,6 +1,7 @@
 local module = {}
 
 local defaultsizes = {}
+local groups = {}
 local defaulttextcolors = {}
 local defaultbackgroundcolors = {}
 local ts = game:GetService("TweenService")
@@ -17,7 +18,7 @@ local function getdefaultsize(element)
 	return defaultsizes[element]
 end
 
-function module.ScaleTo(element, scalefactor, duration :number?, easingstyle :Enum.EasingStyle?, easingdirection :Enum.EasingDirection?)
+function module.ScaleTo(element, scalefactor : UDim2, duration :number?, easingstyle :Enum.EasingStyle?, easingdirection :Enum.EasingDirection?)
 	local tweeninfo = TweenInfo.new(
 		duration or defaultduration,
 		easingstyle or defaulteasingstyle,
@@ -26,8 +27,8 @@ function module.ScaleTo(element, scalefactor, duration :number?, easingstyle :En
 	
 	local defaultelementsize = getdefaultsize(element)
 	local newelementsize = UDim2.new(
-		defaultelementsize.X.Scale * scalefactor.X, 0,
-		defaultelementsize.Y.Scale * scalefactor.Y, 0
+		defaultelementsize.X.Scale * scalefactor.X.Scale, 0,
+		defaultelementsize.Y.Scale * scalefactor.Y.Scale, 0
 	)
 	local goal = {
 		Size = newelementsize
