@@ -1,5 +1,5 @@
 # RCSM-RobloxUI
-
+![RCSM-logo][rcsm-logo]
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 ![RCSM](https://img.shields.io/badge/RCSM-1.0.0--alpha.1-purple)
 ![Status](https://img.shields.io/badge/Status-Unstable-yellow)
@@ -25,3 +25,4 @@
 [releases]: https://github.com/JustDev7827/RCSM-RobloxUI/releases
 [latest]: https://github.com/JustDev7827/RCSM-RobloxUI/releases/latest
 [license]: LICENSE
+[rcsm-logo]: https://raw.githubusercontent.com/JustDev7827/RCSM-RobloxUI/main/images/RCSM-logo.png
