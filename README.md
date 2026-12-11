@@ -25,4 +25,4 @@
 [releases]: https://github.com/JustDev7827/RCSM-RobloxUI/releases
 [latest]: https://github.com/JustDev7827/RCSM-RobloxUI/releases/latest
 [license]: LICENSE
-[rcsm-logo]: https://raw.githubusercontent.com/JustDev7827/RCSM-RobloxUI/main/images/RCSM-logo.png
+[rcsm-logo]: https://raw.githubusercontent.com/JustDev7827/RCSM-RobloxUI/main/images/RCSM-logo-zoomed.png
