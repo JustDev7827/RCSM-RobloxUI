@@ -4,7 +4,7 @@
 ![RCSM](https://img.shields.io/badge/RCSM-1.0.0--alpha.2-purple)
 ![Status](https://img.shields.io/badge/Status-Unstable-yellow)
 
-**Current Version:** [v1.0.0-alpha.2][latest]
+**Current Version:** [v1.0.0-alpha.3][latest]
 
 ## Installation
 
