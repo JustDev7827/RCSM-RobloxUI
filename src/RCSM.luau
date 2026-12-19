@@ -2,22 +2,32 @@ local dependencies = script.Parent.Dependencies
 local Settings = require(dependencies.Settings)
 local Colors = require(dependencies.ColorList)
 local Animation = require(dependencies.Animation)
+local Overrides = require(dependencies.Overrides)
+local Extras = require(dependencies.Extras)
 local module = {}
 
 local function ApplyCornerEffects(Element : GuiObject)
-	local UICorner : UICorner = Element:FindFirstChildOfClass("UICorner") or Instance.new("UICorner")
-	UICorner.CornerRadius = Settings.UICornerRadiusScale
-	UICorner.Parent = Element
+	local ElementOverrides = Overrides[Element.Name] or {}
+	
+	if not Element:FindFirstChildOfClass("UICorner") then
+		local UICorner : UICorner = Instance.new("UICorner")
+		UICorner.CornerRadius = ElementOverrides.CornerRadius or Settings.UICornerRadiusScale
+		UICorner.Parent = Element
+	end
 end
 
 local function ApplyStrokeEffects(Element : GuiObject)
-	local UIStroke : UIStroke = Element:FindFirstChildOfClass("UIStroke") or Instance.new("UIStroke")
-	UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	UIStroke.Thickness = Settings.UIStrokeThicknessScale
-	UIStroke.Parent = Element
+	local ElementOverrides = Overrides[Element.Name] or {}
+	
+	if not Element:FindFirstChildOfClass("UIStroke") then
+		local UIStroke : UIStroke = Instance.new("UIStroke")
+		UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		UIStroke.Thickness = ElementOverrides.StrokeThickness or Settings.UIStrokeThicknessScale
+		UIStroke.Parent = Element
+	end
 end
 
-local function ApplyColorEffects(Element : GuiObject)
+local function ApplyColorEffects(Element : GuiObject)	
 	if not Colors[Element.Name] then
 		warn(script.Name .. "-W001: No Color configured for " .. Element.Name .. ", please add a color in the color list")
 	else
@@ -26,31 +36,40 @@ local function ApplyColorEffects(Element : GuiObject)
 end
 
 local function ApplyButtonEffects(Element : TextButton)
+	local ElementOverrides = Overrides[Element.Name] or {}
+	
 	Element.Text = Element.Name
 	Element.TextStrokeColor3 = Settings.DefaultTextStrokeColor
 	Element.TextColor3 = Settings.DefaultTextColor
 	Element.TextScaled = true
 	Element.TextStrokeTransparency = 0
 	Element.FontFace = Settings.DefaultFont
-	
+
 	Element.MouseEnter:Connect(function()
-		Animation.ScaleTo(Element, Settings.ButtonScaleMultiplier.MouseEnter)
+		Animation.ScaleTo(
+			Element,
+			ElementOverrides.MouseEnterScaling or Settings.ButtonScaleMultiplier.MouseEnter
+		)
 	end)
-	
+
 	Element.MouseLeave:Connect(function()
 		Animation.ResetSize(Element)
 	end)
-	
+
 	Element.MouseButton1Down:Connect(function()
-		Animation.ScaleTo(Element, Settings.ButtonScaleMultiplier.MouseDown)
+		Animation.ScaleTo(
+			Element,
+			ElementOverrides.MouseDownScaling or Settings.ButtonScaleMultiplier.MouseDown
+		)
 	end)
-	
+
 	Element.MouseButton1Up:Connect(function()
 		Animation.ResetSize(Element)
 	end)
 end
 
 function module.InitGui(Gui : ScreenGui)
+	
 	for _,  Element in Gui:GetDescendants() do
 		if Element:IsA("GuiObject") then
 			
